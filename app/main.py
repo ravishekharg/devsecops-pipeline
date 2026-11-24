@@ -60,6 +60,8 @@ def healthz():
 @app.get("/notes")
 def list_notes(owner: str):
     with closing(db()) as conn:
+        # `?` placeholders: the driver sends the value separately from the SQL text, so input can never change the
+        # query (no SQL injection). The semgrep project rule fails the build on SQL built with f-strings instead.
         rows = conn.execute("SELECT id, owner, body FROM notes WHERE owner = ? ORDER BY id", (owner,)).fetchall()
     return [{"id": r[0], "owner": r[1], "body": r[2]} for r in rows]
 

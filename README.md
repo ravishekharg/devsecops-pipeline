@@ -86,3 +86,5 @@ bash demo/break-it.sh           # every gate must catch its seeded flaw
 | Key-based signing locally/Jenkins, keyless (OIDC) on GitHub | Keyless needs an OIDC identity (GitHub provides one); key-based works offline. Kyverno can verify either |
 
 More in [`docs/design.md`](docs/design.md): threat model, what each control stops, and what's not covered.
+
+Code walkthrough for explaining it: [`docs/code-walkthrough.md`](docs/code-walkthrough.md).
